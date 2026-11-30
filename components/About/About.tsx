@@ -98,8 +98,8 @@ export default function About() {
               <div className={styles.fallback} aria-hidden="true" />
             ) : (
               <Image
-                src="/images/project-bound-catalogue.jpg"
-                alt="Bound catalogues stacked in a clean studio setting"
+                src="/images/about-print-office-2.jpg"
+                alt="A professional print studio workspace"
                 fill
                 sizes="(max-width: 900px) 100vw, 30vw"
                 priority={false}
