@@ -75,11 +75,17 @@ export default function AboutPage() {
               <p className={styles.eyebrow}>Who we are</p>
               <h2 id="about-story" className={styles.sectionTitle}>A print house with a careful eye.</h2>
             </Reveal>
-            <Reveal delay={80}>
-              {whoWeAre.map((paragraph) => (
-                <p key={paragraph} className={styles.sectionText}>{paragraph}</p>
-              ))}
-            </Reveal>
+            <ScrollRevealText
+              as="p"
+              className={`${styles.sectionText} ${styles.aboutStoryText}`}
+              by="words"
+              stagger={0.006}
+              y={18}
+              duration={0.7}
+              start="top 88%"
+            >
+              {whoWeAre.join(' ')}
+            </ScrollRevealText>
           </div>
         </section>
 
