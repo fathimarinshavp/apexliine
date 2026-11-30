@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Reveal from '../../components/Reveal';
-import { ScrollRevealText, ZoomText, ScrollColorText } from '../../components/animations';
+import { ScrollRevealText, ZoomText } from '../../components/animations';
 import SiteHeader from '../../components/SiteHeader';
 import SiteFooter from '../../components/SiteFooter';
 import styles from '../services/[id]/page.module.css';
@@ -48,7 +48,17 @@ export default function AboutPage() {
               </Link>
               <p className={styles.eyebrow}>About us</p>
               <ZoomText as="h1" id="about-page-title" className={styles.title}><ScrollRevealText as="span" by="words" stagger={0.04} y={30}>Built for brands that value print.</ScrollRevealText></ZoomText>
-              <ScrollColorText as="p" className={styles.lead} fromColor="rgba(160,160,160,0.55)" toColor="#F3F3F3">Since 2003, we have built a strong presence in the UAE’s printing and design industry, bringing the latest printing technology and care to every client’s needs.</ScrollColorText>
+              <ScrollRevealText
+                as="p"
+                className={styles.lead}
+                by="words"
+                stagger={0.006}
+                y={18}
+                duration={0.7}
+                start="top 88%"
+              >
+                Since 2003, we have built a strong presence in the UAE’s printing and design industry, bringing the latest printing technology and care to every client’s needs.
+              </ScrollRevealText>
             </Reveal>
             <Reveal className={styles.heroMedia} delay={100}>
               <div className={styles.imageFrame}>
@@ -75,17 +85,22 @@ export default function AboutPage() {
               <p className={styles.eyebrow}>Who we are</p>
               <h2 id="about-story" className={styles.sectionTitle}>A print house with a careful eye.</h2>
             </Reveal>
-            <ScrollRevealText
-              as="p"
-              className={`${styles.sectionText} ${styles.aboutStoryText}`}
-              by="words"
-              stagger={0.006}
-              y={18}
-              duration={0.7}
-              start="top 88%"
-            >
-              {whoWeAre.join(' ')}
-            </ScrollRevealText>
+            <div className={styles.aboutStoryCopy}>
+              {whoWeAre.map((paragraph) => (
+                <ScrollRevealText
+                  key={paragraph}
+                  as="p"
+                  className={styles.sectionText}
+                  by="words"
+                  stagger={0.006}
+                  y={18}
+                  duration={0.7}
+                  start="top 88%"
+                >
+                  {paragraph}
+                </ScrollRevealText>
+              ))}
+            </div>
           </div>
         </section>
 
