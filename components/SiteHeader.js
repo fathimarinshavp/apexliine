@@ -75,13 +75,13 @@ export default function SiteHeader() {
       <div className="site-header__inner shell">
         <Link className="site-header__brand" href="/#home" aria-label="Apexline Graphics LLC — home">
           <Image
-            src="/apex-line-logo-dark-ash.svg"
+            src="/apex-line-logo-01.png"
             alt="Apexline Graphics LLC"
-            width={2062}
-            height={234}
+            width={1181}
+            height={285}
             priority
             unoptimized
-            sizes="(max-width: 900px) 460px, 620px"
+            sizes="(max-width: 900px) 240px, 320px"
           />
         </Link>
 

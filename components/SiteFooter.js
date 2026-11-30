@@ -11,11 +11,11 @@ export default function SiteFooter() {
         <div className="site-footer__grid">
           <div className="footer-brand">
             <Image
-              src="/apex-line-logo-dark-ash.svg"
+              src="/apex-line-logo-01.png"
               alt="Apexline Graphics LLC"
-              width={2062}
-              height={234}
-              sizes="260px"
+              width={1181}
+              height={285}
+              sizes="300px"
               unoptimized
               className="footer-logo"
             />
