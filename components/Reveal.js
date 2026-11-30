@@ -2,13 +2,18 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-export default function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...rest }) {
+export default function Reveal({ as: Tag = 'div', className = '', delay = 0, instantOnMobile = false, children, ...rest }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return undefined;
+
+    if (instantOnMobile && window.matchMedia('(max-width: 900px)').matches) {
+      setVisible(true);
+      return undefined;
+    }
 
     if (typeof IntersectionObserver === 'undefined') {
       setVisible(true);
@@ -36,12 +41,14 @@ export default function Reveal({ as: Tag = 'div', className = '', delay = 0, chi
       observer.disconnect();
       clearTimeout(safetyTimer);
     };
-  }, []);
+  }, [instantOnMobile]);
+
+  const mobileClass = instantOnMobile ? ' reveal--instant-mobile' : '';
 
   return (
     <Tag
       ref={ref}
-      className={`reveal${visible ? ' is-visible' : ''}${className ? ` ${className}` : ''}`}
+      className={`reveal${mobileClass}${visible ? ' is-visible' : ''}${className ? ` ${className}` : ''}`}
       style={{ transitionDelay: `${delay}ms` }}
       {...rest}
     >

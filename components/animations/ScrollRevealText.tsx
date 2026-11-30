@@ -18,6 +18,8 @@ type Props = {
   start?: string;
   once?: boolean;
   scrub?: boolean | number;
+  /** Keep text visible immediately on small screens to avoid a delayed-looking load. */
+  instantOnMobile?: boolean;
 };
 
 export default function ScrollRevealText({
@@ -33,6 +35,7 @@ export default function ScrollRevealText({
   start = 'top 88%',
   once = true,
   scrub = false,
+  instantOnMobile = false,
 }: Props) {
   const ref = useRef<HTMLElement | null>(null);
 
@@ -41,6 +44,11 @@ export default function ScrollRevealText({
       ensureGsapRegistered();
       const el = ref.current;
       if (!el) return;
+
+      if (instantOnMobile && window.matchMedia('(max-width: 900px)').matches) {
+        gsap.set(el, { autoAlpha: 1, y: 0, clearProps: 'transform,opacity,visibility' });
+        return;
+      }
 
       if (prefersReducedMotion()) {
         gsap.set(el, { autoAlpha: 1, y: 0, clearProps: 'transform,opacity,visibility' });
@@ -82,11 +90,18 @@ export default function ScrollRevealText({
         split.revert();
       };
     },
-    { scope: ref, dependencies: [by, stagger, y, duration, delay, start, once, scrub] },
+    { scope: ref, dependencies: [by, stagger, y, duration, delay, start, once, scrub, instantOnMobile] },
   );
 
+  const visibilityClass = instantOnMobile ? ' scroll-reveal-text--instant-mobile' : '';
+
   return (
-    <Tag ref={ref as any} className={className} id={idProp} style={{ visibility: 'hidden' }}>
+    <Tag
+      ref={ref as any}
+      className={`scroll-reveal-text${visibilityClass}${className ? ` ${className}` : ''}`}
+      id={idProp}
+      style={{ visibility: 'hidden' }}
+    >
       {children}
     </Tag>
   );

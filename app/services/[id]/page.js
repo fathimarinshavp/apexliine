@@ -37,18 +37,18 @@ export default async function ServicePage({ params }) {
       <main id="main-content" className={styles.editorialPage}>
         <section className={styles.intro} aria-labelledby="service-title">
           <div className={styles.introInner}>
-            <Reveal>
+            <Reveal instantOnMobile>
               <p className={styles.introEyebrow}>Service {service.number}</p>
               <ZoomText as="h1" id="service-title" className={styles.introTitle}>
-                <ScrollRevealText as="span" by="words" stagger={0.04} y={30}>
+                <ScrollRevealText instantOnMobile as="span" by="words" stagger={0.04} y={30}>
                   Bring Your Ideas to Life Through Exceptional {service.title}.
                 </ScrollRevealText>
               </ZoomText>
-              <ScrollRevealText as="p" className={styles.introText} by="words" stagger={0.015} y={18} delay={0.08}>
+              <ScrollRevealText instantOnMobile as="p" className={styles.introText} by="words" stagger={0.015} y={18} delay={0.08}>
                 From creative concepts to premium print solutions, we transform your ideas into beautifully crafted
                 printed experiences with precision, quality and attention to detail.
               </ScrollRevealText>
-              <ScrollRevealText as="p" className={styles.introText} by="words" stagger={0.012} y={16} delay={0.14}>
+              <ScrollRevealText instantOnMobile as="p" className={styles.introText} by="words" stagger={0.012} y={16} delay={0.14}>
                 {`${service.subheadline} ${service.overview?.[0] || service.description}`}
               </ScrollRevealText>
             </Reveal>
@@ -57,7 +57,7 @@ export default async function ServicePage({ params }) {
 
         <section className={styles.showcase} aria-label={`${service.title} showcase`}>
           <div className={styles.showcaseInner}>
-            <Reveal className={styles.showcaseVisual} delay={60}>
+            <Reveal instantOnMobile className={styles.showcaseVisual} delay={60}>
               <div className={styles.showcaseImageWrap}>
                 <Image
                   src={service.image}
@@ -71,12 +71,12 @@ export default async function ServicePage({ params }) {
             </Reveal>
 
             <div className={styles.showcasePanels}>
-              <Reveal className={styles.panelWhite} delay={120}>
+              <Reveal instantOnMobile className={styles.panelWhite} delay={120}>
                 <p className={styles.panelEyebrow}>{service.title}</p>
-                <ScrollRevealText as="h2" className={styles.panelTitle} by="words" stagger={0.035} y={24}>
+                <ScrollRevealText instantOnMobile as="h2" className={styles.panelTitle} by="words" stagger={0.035} y={24}>
                   Printing Managed by Experts
                 </ScrollRevealText>
-                <ScrollRevealText as="p" className={styles.panelText} by="words" stagger={0.012} y={14} delay={0.05}>
+                <ScrollRevealText instantOnMobile as="p" className={styles.panelText} by="words" stagger={0.012} y={14} delay={0.05}>
                   From concept to final production, we manage every stage of the {service.title.toLowerCase()} process
                   with precision, professional expertise and exceptional quality.
                 </ScrollRevealText>
@@ -85,12 +85,12 @@ export default async function ServicePage({ params }) {
                 </Link>
               </Reveal>
 
-              <Reveal className={styles.panelBlack} delay={180}>
+              <Reveal instantOnMobile className={styles.panelBlack} delay={180}>
                 <p className={styles.panelBlackEyebrow}>Our approach</p>
-                <ScrollRevealText as="h2" className={styles.panelBlackTitle} by="words" stagger={0.035} y={24}>
+                <ScrollRevealText instantOnMobile as="h2" className={styles.panelBlackTitle} by="words" stagger={0.035} y={24}>
                   Your Vision. Our Expertise.
                 </ScrollRevealText>
-                <ScrollRevealText as="p" className={styles.panelBlackText} by="words" stagger={0.012} y={14} delay={0.05}>
+                <ScrollRevealText instantOnMobile as="p" className={styles.panelBlackText} by="words" stagger={0.012} y={14} delay={0.05}>
                   We combine creative thinking, modern printing technology and expert craftsmanship to deliver print
                   solutions that make your brand stand out.
                 </ScrollRevealText>
@@ -101,12 +101,12 @@ export default async function ServicePage({ params }) {
 
         <section className={styles.cta} aria-labelledby="service-cta">
           <div className={styles.ctaContainer}>
-            <Reveal>
+            <Reveal instantOnMobile>
               <p className={styles.eyebrow}>Start a project</p>
-              <ScrollRevealText as="h2" id="service-cta" className={styles.ctaTitle} by="words" stagger={0.04} y={28}>
+              <ScrollRevealText instantOnMobile as="h2" id="service-cta" className={styles.ctaTitle} by="words" stagger={0.04} y={28}>
                 Need {service.title.toLowerCase()}?
               </ScrollRevealText>
-              <ScrollRevealText as="p" className={styles.ctaText} by="words" stagger={0.015} y={16} delay={0.06}>
+              <ScrollRevealText instantOnMobile as="p" className={styles.ctaText} by="words" stagger={0.015} y={16} delay={0.06}>
                 Tell us what you’re making and we’ll help you choose the right materials, finish and timeline.
               </ScrollRevealText>
               <Link href="/contact" className={styles.ctaButton}>
